@@ -36,7 +36,7 @@ module turbos_clmm::pool {
     friend turbos_clmm::reward_manager;
     friend turbos_clmm::pool_fetcher;
 
-    const VERSION: u64 = 18;
+    const VERSION: u64 = 19;
 
     const TickNotFound: u64 = 0;
     const EInvildAmount: u64 = 1;
@@ -999,16 +999,14 @@ module turbos_clmm::pool {
         vault
     }
 
+    /// Deprecated: resetting growth_global without resetting tick/position reward states
+    /// causes underflow lockups and vault drain via wrapping_sub. Use update_reward_emissions(_, 0).
     public(friend) fun reset_reward<CoinTypeA, CoinTypeB, FeeType, RewardCoin>(
-        pool: &mut Pool<CoinTypeA, CoinTypeB, FeeType>,
-        reward_index: u64,
-        ctx: &mut TxContext
+        _pool: &mut Pool<CoinTypeA, CoinTypeB, FeeType>,
+        _reward_index: u64,
+        _ctx: &mut TxContext
     ) {
-        assert!(reward_index < NUM_REWARDS, EInvalidRewardIndex);
-
-        let reward_info = vector::borrow_mut(&mut pool.reward_infos, reward_index);
-        reward_info.growth_global = 0;
-        reward_info.emissions_per_second = 0;
+        abort(0)
     }
 
     public(friend) fun update_reward_manager<CoinTypeA, CoinTypeB, FeeType>(
