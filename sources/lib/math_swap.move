@@ -98,7 +98,7 @@ module turbos_clmm::math_swap {
         if (amount_specified_is_input && !is_max_swap) {
             fee_amount = amount_remaining - amount_in;
         } else {
-            fee_amount = full_math_u128::mul_div_round(
+            fee_amount = full_math_u128::mul_div_ceil(
                 amount_in,
                 (fee_rate as u128),
                 ((1000000 - fee_rate) as u128),

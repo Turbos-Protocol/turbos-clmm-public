@@ -60,20 +60,15 @@ module turbos_clmm::reward_manager {
         abort(0)
     }
 
+    /// Deprecated: disabled for security (see pool::reset_reward).
     public entry fun reset_reward_v2<CoinTypeA, CoinTypeB, FeeType, RewardCoin>(
-        acl_config: &AclConfig,
-        pool: &mut Pool<CoinTypeA, CoinTypeB, FeeType>,
-        reward_index: u64,
-        versioned: &Versioned,
-        ctx: &mut TxContext
+        _acl_config: &AclConfig,
+        _pool: &mut Pool<CoinTypeA, CoinTypeB, FeeType>,
+        _reward_index: u64,
+        _versioned: &Versioned,
+        _ctx: &mut TxContext
     ) {
-        pool::check_version(versioned);
-        pool_factory::check_reward_manager_role(acl_config, tx_context::sender(ctx));
-        pool::reset_reward<CoinTypeA, CoinTypeB, FeeType, RewardCoin>(
-            pool,
-            reward_index,
-            ctx,
-        );
+        abort(0)
     }
 
     public entry fun update_reward_manager<CoinTypeA, CoinTypeB, FeeType>(
